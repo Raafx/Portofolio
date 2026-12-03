@@ -16,7 +16,7 @@ function Projects() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
       {projects.map((p, i) => (
-        <article key={p.id} className="item panel" style={{ animationDelay: `${i * 80}ms` }}>
+        <article key={p.id} className="item reveal" data-reveal="zoom" style={{ '--d': `${i * 90}ms` }}>
           <div className="thumb"><Media src={p.thumbnail} alt={p.name} /></div>
           <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '.6rem', flex: 1 }}>
             <h3 style={{ margin: 0, fontSize: '1.3rem' }}>{p.name}</h3>
@@ -45,7 +45,7 @@ function Certificates() {
     <>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
         {certificates.map((c, i) => (
-          <button key={c.id} className="item panel" style={{ animationDelay: `${i * 80}ms`, cursor: 'pointer', padding: 0, font: 'inherit', color: 'inherit' }} onClick={() => setOpen(c)} aria-label={`View ${c.title}`}>
+          <button key={c.id} className="item reveal" data-reveal="zoom" style={{ '--d': `${i * 90}ms`, cursor: 'pointer', padding: 0, font: 'inherit', color: 'inherit' }} onClick={() => setOpen(c)} aria-label={`View ${c.title}`}>
             <div className="thumb" style={{ width: '100%' }}><Media src={c.image} alt={c.title} /></div>
             <div style={{ padding: '1rem' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{c.title}</h3>
@@ -75,7 +75,7 @@ function TechStack() {
   return (
     <div style={{ display: 'grid', gap: '1.8rem' }}>
       {techStack.map((g, i) => (
-        <div key={g.category} className="panel" style={{ animationDelay: `${i * 80}ms` }}>
+        <div key={g.category} className="reveal" data-reveal="left" style={{ '--d': `${i * 90}ms` }}>
           <h3 style={{ margin: '0 0 .7rem', fontSize: '1.2rem' }}>{g.category}</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.7rem' }}>
             {g.items.map(([name, Icon]) => <div key={name} className="chip"><span className="ic"><Icon size={16} /></span>{name}</div>)}

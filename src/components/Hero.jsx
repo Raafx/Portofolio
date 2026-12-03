@@ -1,5 +1,4 @@
 import { ChevronRight, Download } from 'lucide-react'
-import { SOCIALS } from './Contact'
 
 export default function Hero() {
   return (
@@ -35,13 +34,11 @@ export default function Hero() {
               </div>
             </div>
             <div className="avatar-card">
-              <img src="/assets/images/avatar.png" alt="Portfolio avatar" />
+              <img src="/assets/images/profile.jpeg" alt="Portfolio avatar" />
             </div>
             <span className="work-badge"><span aria-hidden="true">●</span> Open to Intern</span>
           </div>
         </div>
-      </div>
-      <div className="hero-marquee" role="group" aria-label="Tech stack">
       </div>
     </section>
   )

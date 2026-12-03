@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section id="about" className="sec" ref={ref}>
       <div className="wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem', alignItems: 'start' }}>
-        <div className="reveal">
+        <div className="reveal" data-reveal="left">
           <h2 className="sec-title">About <span style={{ display: 'inline-block', width: 18, height: 18, background: 'var(--blue)', marginLeft: 6 }} aria-hidden="true" /></h2>
           <p className="sec-sub">A little bit about myself.</p>
           <p style={{ fontSize: '1.15rem', maxWidth: '36rem' }}>Hi! I'm Ahmad Rafi, an Informatics student at Universitas Mulawarman. I'm interested in Artificial Intelligence, Machine Learning, and Software Development.</p>
