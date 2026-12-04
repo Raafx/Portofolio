@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ExternalLink, Github, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, ExternalLink, Github, X } from 'lucide-react'
 import { projects } from '../data/projects'
 import { certificates } from '../data/certificates'
 import { techStack } from '../data/techStack'
@@ -12,24 +12,99 @@ function Media({ src, alt }) {
   return src ? <img src={src} alt={alt} loading="lazy" /> : <PixelGhost className="w-16 h-16" title={`${alt} placeholder`} />
 }
 
+function HorizontalCarousel({ label, children }) {
+  const galleryRef = useRef(null)
+  const [scrollInfo, setScrollInfo] = useState({ overflow: false, prev: false, next: false })
+
+  const updateScrollInfo = () => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+    const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth)
+    setScrollInfo((current) => {
+      const next = {
+        overflow: maxScroll > 1,
+        prev: gallery.scrollLeft > 1,
+        next: gallery.scrollLeft < maxScroll - 1,
+      }
+      return Object.keys(next).every((key) => current[key] === next[key]) ? current : next
+    })
+  }
+
+  useEffect(() => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+    updateScrollInfo()
+
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateScrollInfo)
+      observer.observe(gallery)
+      Array.from(gallery.children).forEach((child) => observer.observe(child))
+      return () => observer.disconnect()
+    }
+
+    window.addEventListener('resize', updateScrollInfo)
+    return () => window.removeEventListener('resize', updateScrollInfo)
+  }, [])
+
+  const scrollByPage = (direction) => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    gallery.scrollBy({ left: gallery.clientWidth * 0.8 * direction, behavior })
+  }
+
+  return (
+    <div className="carousel">
+      <div
+        ref={galleryRef}
+        className="horizontal-gallery"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`${label} gallery`}
+        onScroll={updateScrollInfo}
+      >
+        {children}
+      </div>
+      {scrollInfo.overflow && (
+        <div className="carousel-arrows">
+          <button type="button" className="carousel-arrow" aria-label={`Scroll ${label} left`} onClick={() => scrollByPage(-1)} disabled={!scrollInfo.prev}>
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" className="carousel-arrow" aria-label={`Scroll ${label} right`} onClick={() => scrollByPage(1)} disabled={!scrollInfo.next}>
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function Projects() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
+    <HorizontalCarousel label="Projects">
       {projects.map((p, i) => (
-        <article key={p.id} className="item reveal" data-reveal="zoom" style={{ '--d': `${i * 90}ms` }}>
+        <article key={`${p.id}-${i}`} className="item reveal" data-reveal="zoom" style={{ '--d': `${i * 90}ms` }}>
           <div className="thumb"><Media src={p.thumbnail} alt={p.name} /></div>
-          <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '.6rem', flex: 1 }}>
-            <h3 style={{ margin: 0, fontSize: '1.3rem' }}>{p.name}</h3>
-            <p style={{ margin: 0, flex: 1 }}>{p.description}</p>
+          <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '.8rem', flex: 1 }}>
+            <h3 style={{
+              margin: 0,
+              fontSize: '1.8rem',
+              fontWeight: 'bolder'
+            }}>
+              {p.name}
+            </h3>
+            <p style={{ margin: 0, flex: 1 }}>
+              {p.description}
+            </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '.4rem' }}>{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
             <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap' }}>
               <a className="btn btn-hover" style={{ padding: '.3rem .9rem', fontSize: '.9rem' }} href={p.github} target="_blank" rel="noreferrer"><Github size={16} />GitHub</a>
-              {p.demo && <a className="btn btn-hover" style={{ padding: '.3rem .9rem', fontSize: '.9rem' }} href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} />Live demo</a>}
+              {p.demo && <a className="btn btn-yellow" style={{ padding: '.3rem .9rem', fontSize: '.9rem' }} href={p.demo} target="_blank" rel="noreferrer"><ExternalLink size={16} />Live demo</a>}
             </div>
           </div>
         </article>
       ))}
-    </div>
+    </HorizontalCarousel>
   )
 }
 
@@ -43,7 +118,7 @@ function Certificates() {
   }, [open])
   return (
     <>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1.5rem' }}>
+      <HorizontalCarousel label="Certificates">
         {certificates.map((c, i) => (
           <button key={c.id} className="item reveal" data-reveal="zoom" style={{ '--d': `${i * 90}ms`, cursor: 'pointer', padding: 0, font: 'inherit', color: 'inherit' }} onClick={() => setOpen(c)} aria-label={`View ${c.title}`}>
             <div className="thumb" style={{ width: '100%' }}><Media src={c.image} alt={c.title} /></div>
@@ -54,7 +129,7 @@ function Certificates() {
             </div>
           </button>
         ))}
-      </div>
+      </HorizontalCarousel>
       {open && (
         <div className="overlay" onClick={() => setOpen(null)} role="dialog" aria-modal="true" aria-label={open.title}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
