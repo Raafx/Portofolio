@@ -351,7 +351,14 @@ footer { border-top: 3px solid var(--navy); }
 
 @media (max-width: 800px) {
   .hero-panel { top: auto; height: 45%; width: 100%; }
-  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 4rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 1rem; padding-bottom: 4rem; }
+  .hero-visual { order: -1; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero-copy .h-name { font-size: clamp(2rem, 9vw, 3rem); }
+  .hero-tagline { max-width: 32rem; }
+  .hero-actions { width: 100%; flex-direction: column; align-items: center; margin-top: 1.25rem !important; }
+  .hero-explore { order: 2; justify-content: center; min-width: 13rem; }
+  .hero-cv { order: 1; justify-content: center; min-width: 13rem; }
   .desktop-links { display: none !important; }
   .nav { gap: .6rem; }
   .os-window { max-width: 16rem; }

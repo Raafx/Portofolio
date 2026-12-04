@@ -9,19 +9,19 @@ export default function Hero() {
         <path d="M2 3h4l1 2h7v1H2z" fill="var(--blue)" />
       </svg>
       <div className="wrap hero-grid" style={{ width: '100%' }}>
-        <div>
+        <div className="hero-copy">
           <h1 className="h-name rise" style={{ animationDelay: '.1s' }}>
             Ahmad <span className="hl">Rafi</span><br />Irsyad Nugraha<span className="cursor" aria-hidden="true">█</span>
           </h1>
-          <p className="rise" style={{ animationDelay: '.2s', margin: '1rem 0 .2rem' }}>
+          <p className="hero-tagline rise" style={{ animationDelay: '.2s', margin: '1rem 0 .2rem' }}>
             Informatics Student • AI Enthusiast • Software Developer
           </p>
-          <div className="rise" style={{ animationDelay: '.4s', display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '1.8rem' }}>
-            <a href="#portfolio" className="btn btn-yellow"><ChevronRight size={18} />Explore Portfolio</a>
-            <a href="/assets/cv.pdf" download className="btn"><Download size={18} />Download CV</a>
+          <div className="hero-actions rise" style={{ animationDelay: '.4s', display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '1.8rem' }}>
+            <a href="#portfolio" className="btn btn-yellow hero-explore"><ChevronRight size={18} />Explore Portfolio</a>
+            <a href="/assets/cv.pdf" download className="btn hero-cv"><Download size={18} />Download CV</a>
           </div>
         </div>
-        <div style={{ position: 'relative' }}>
+        <div className="hero-visual" style={{ position: 'relative' }}>
           <span className="px" style={{ top: '-1rem', left: '8%', background: 'var(--blue)', animationDelay: '.5s' }} aria-hidden="true" />
           <span className="px" style={{ bottom: '-1.5rem', right: '6%' }} aria-hidden="true" />
           <span className="hero-pixel-sparkle" aria-hidden="true" />
