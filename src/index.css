@@ -13,7 +13,7 @@
 }
 
 :root {
-  --cream: #F3F3E0;
+  --cream: #f9f9ef;
   --blue: #27548A;
   --navy: #183B4E;
   --yellow: #F4EB6C;
@@ -30,7 +30,7 @@ html { background: var(--cream); }
 body {
   margin: 0;
   color: var(--navy);
-  font-family: 'Pixelify Sans', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
   background-color: var(--cream);
@@ -43,7 +43,8 @@ body {
   background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 20px 20px;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
 }
-* { font-family: 'Pixelify Sans', sans-serif; }
+p { font-family: 'Quicksand', sans-serif; }
+h1, h2, h3, h4, h5, h6, button, .btn { font-family: 'Pixelify Sans', sans-serif; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 :root[data-theme="night"] :focus-visible { outline-color: var(--yellow); }
 section { background-color: transparent; }

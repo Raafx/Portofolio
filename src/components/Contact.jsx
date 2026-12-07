@@ -30,7 +30,7 @@ export default function Contact() {
         <span className="contact-pixel contact-pixel-two" aria-hidden="true" />
 
         <div className="contact-intro">
-          <span className="contact-kicker">CONTACT // OPEN CHANNEL</span>
+
           <h2 className="sec-title">Let's Connect!</h2>
           <p className="sec-sub">Have an interesting idea or opportunity? Feel free to reach out!</p>
 
